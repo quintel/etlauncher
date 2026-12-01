@@ -159,6 +159,7 @@ services:
       <<: *mysql-env
       RAILS_ENV: development
       MYSQL_DATABASE: my_etm_development
+      WEB_CONCURRENCY: "2"                   # a second worker answers the engine's key fetch during a create
       ETM_HOST_PARENT: ${ETM_HOST_PARENT}
       OPENID_ISSUER: ${MYETM_URL}            # pins token `iss`; OIDC endpoints follow request Host
       SSO_COOKIE_DOMAIN: ${SSO_COOKIE_DOMAIN} # parent domain for the shared etm_session cookie
